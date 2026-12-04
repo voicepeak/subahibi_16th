@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import type { DialogueCharacter } from "@/content/dialogue";
 
 interface CharacterPickerProps {
@@ -18,6 +19,7 @@ export function CharacterPicker({ characters, selected, onSelect }: CharacterPic
             key={c.id}
             className={`dialogue-chara-card ${selected === c.id ? "dialogue-chara-active" : ""}`}
             onClick={() => onSelect(c.id)}
+            style={{ "--dialogue-card-scale": c.frame?.cardScale ?? 1 } as CSSProperties}
           >
             <div className="dialogue-chara-fig">
               <img src={c.sprite} alt={c.name} loading="lazy" />

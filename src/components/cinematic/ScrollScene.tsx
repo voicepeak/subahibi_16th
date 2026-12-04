@@ -59,7 +59,7 @@ export function ScrollScene({ scene, index }: { scene: JourneyScene; index: numb
 
   const bgImage = scene.mood === "terminal" ? "/assets/denpa/sp0001h.png"
     : scene.mood === "strange" ? "/assets/phone-cg.png"
-    : "/assets/bg/bg1015a.png";
+    : "/assets/bg/bg1015a-poster.webp";
 
   return (
     <section id={scene.id} ref={ref} className={cn("scroll-scene", `scroll-scene-${scene.mood}`)}>

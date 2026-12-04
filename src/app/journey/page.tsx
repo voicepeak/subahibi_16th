@@ -42,9 +42,9 @@ export default function JourneyPage() {
 
       <section className="journey-opener">
         <div className="journey-opener-bg" />
-        <p className="landing-kicker">Scroll narrative</p>
-        <h1>The Sky Archive</h1>
-        <p>从天空、人物、高岛短信与 7 月 20 日，回到纪念与留言。</p>
+        <p className="landing-kicker">Subarashiki Hibi</p>
+        <h1>終ノ空</h1>
+        <p>空の始まりと終焉、終焉と始まりの空。</p>
       </section>
 
       {journeyScenes.map((scene, index) => (

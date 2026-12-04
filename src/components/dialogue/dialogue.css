@@ -25,15 +25,17 @@
 .dialogue-chara-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: 10px;
 }
 
 .dialogue-chara-card {
+  min-height: 138px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
-  padding: 10px 6px 8px;
+  justify-content: space-between;
+  gap: 7px;
+  padding: 10px 7px 9px;
   border: 1px solid rgba(16, 18, 23, 0.12);
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.6);
@@ -54,18 +56,25 @@
 }
 
 .dialogue-chara-fig {
-  width: 64px;
-  height: 80px;
+  position: relative;
+  width: min(92px, 100%);
+  height: 102px;
   overflow: hidden;
-  border-radius: 4px;
-  background: rgba(220, 238, 255, 0.3);
+  border-radius: 6px;
+  background:
+    linear-gradient(180deg, rgba(230, 242, 255, 0.7), rgba(255, 255, 255, 0.08)),
+    rgba(220, 238, 255, 0.3);
 }
 
 .dialogue-chara-fig img {
+  position: absolute;
+  inset: auto 0 0;
   width: 100%;
-  height: 100%;
+  height: 98%;
   object-fit: contain;
   object-position: bottom;
+  transform: scale(var(--dialogue-card-scale, 1));
+  transform-origin: bottom center;
 }
 
 .dialogue-chara-name {
@@ -235,10 +244,11 @@
 
 .dialogue-preview-chara {
   position: absolute;
-  bottom: 0;
-  left: 50%;
+  bottom: var(--dialogue-preview-bottom, -8%);
+  left: var(--dialogue-preview-left, 56%);
   transform: translateX(-50%);
-  height: 82%;
+  height: var(--dialogue-preview-height, 90%);
+  max-width: 46%;
   z-index: 1;
   object-fit: contain;
   object-position: bottom center;
@@ -322,9 +332,17 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .dialogue-chara-card {
+    min-height: 130px;
+  }
+
   .dialogue-preview-frame {
     max-width: 100%;
     border-radius: 6px;
+  }
+
+  .dialogue-preview-chara {
+    max-width: 54%;
   }
 
   .dialogue-preview-box {

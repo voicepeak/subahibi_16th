@@ -3,18 +3,24 @@ export type DialogueCharacter = {
   name: string;
   sprite: string;
   role: string;
+  frame?: {
+    cardScale?: number;
+    previewHeight?: string;
+    previewLeft?: string;
+    previewBottom?: string;
+  };
 };
 
 export const dialogueCharacters: DialogueCharacter[] = [
-  { id: "yk", name: "水上由岐", sprite: "/assets/chara/yk.png", role: "眺望世界之人" },
-  { id: "tk", name: "间宫卓司", sprite: "/assets/chara/tk.png", role: "追求真理之人" },
-  { id: "zk", name: "高岛柘榴", sprite: "/assets/chara/zk.png", role: "即为世界本身的少女" },
-  { id: "km", name: "若槻镜", sprite: "/assets/chara/km.png", role: "活在日常之人" },
-  { id: "kg", name: "若槻司", sprite: "/assets/chara/kg.png", role: "无法成为任何人的我" },
-  { id: "hs", name: "间宫羽咲", sprite: "/assets/chara/hs.png", role: "献上祈祷之人" },
-  { id: "ay", name: "音无彩名", sprite: "/assets/chara/ay.png", role: "旁观之人" },
-  { id: "tm", name: "间宫皆守", sprite: "/assets/chara/tm.png", role: "守护之人" },
-  { id: "ms", name: "木村", sprite: "/assets/chara/ms.png", role: "游离之人" },
+  { id: "yk", name: "水上由岐", sprite: "/assets/chara-yk.png", role: "眺望世界之人", frame: { cardScale: 0.92, previewHeight: "92%", previewLeft: "58%", previewBottom: "-9%" } },
+  { id: "tk", name: "间宫卓司", sprite: "/assets/chara-tk.png", role: "追求真理之人", frame: { cardScale: 1.08, previewHeight: "94%", previewLeft: "55%", previewBottom: "-10%" } },
+  { id: "zk", name: "高岛柘榴", sprite: "/assets/chara-zk.png", role: "即为世界本身的少女", frame: { cardScale: 0.86, previewHeight: "88%", previewLeft: "58%", previewBottom: "-8%" } },
+  { id: "km", name: "若槻镜", sprite: "/assets/chara-km.png", role: "活在日常之人", frame: { cardScale: 0.9, previewHeight: "88%", previewLeft: "55%", previewBottom: "-7%" } },
+  { id: "kg", name: "若槻司", sprite: "/assets/chara-kg.png", role: "无法成为任何人的我", frame: { cardScale: 0.96, previewHeight: "90%", previewLeft: "55%", previewBottom: "-8%" } },
+  { id: "hs", name: "间宫羽咲", sprite: "/assets/chara-hs.png", role: "献上祈祷之人", frame: { cardScale: 1.04, previewHeight: "92%", previewLeft: "55%", previewBottom: "-8%" } },
+  { id: "ay", name: "音无彩名", sprite: "/assets/chara-ay.png", role: "旁观之人", frame: { cardScale: 0.95, previewHeight: "90%", previewLeft: "56%", previewBottom: "-8%" } },
+  { id: "tm", name: "间宫皆守", sprite: "/assets/chara-tm.png", role: "守护之人", frame: { cardScale: 1.08, previewHeight: "94%", previewLeft: "55%", previewBottom: "-10%" } },
+  { id: "ms", name: "木村", sprite: "/assets/chara-ms.png", role: "游离之人", frame: { cardScale: 1.02, previewHeight: "90%", previewLeft: "55%", previewBottom: "-8%" } },
 ];
 
 export type DialogueBackground = {
