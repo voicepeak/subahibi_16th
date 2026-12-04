@@ -53,7 +53,7 @@ export function MailSimulator({ compact = false }: { compact?: boolean }) {
     <div className={cn("mail-simulator", compact && "mail-simulator-compact")}>
       {!state && (
         <form className="mail-subscribe" onSubmit={start}>
-          <label htmlFor="mail-name">昵称或邮箱</label>
+          <label htmlFor="mail-name">subscriber</label>
           <div>
             <input
               id="mail-name"
@@ -62,9 +62,9 @@ export function MailSimulator({ compact = false }: { compact?: boolean }) {
               placeholder="your name / email"
               maxLength={80}
             />
-            <button type="submit">建立订阅</button>
+            <button type="submit">subscribe</button>
           </div>
-          <p>当前为站内短信模拟，不会发送真实邮件。解锁状态会保存在本机浏览器。</p>
+          <p>local only / no email is sent.</p>
         </form>
       )}
 
@@ -72,14 +72,14 @@ export function MailSimulator({ compact = false }: { compact?: boolean }) {
         <div className="mail-phone-head">
           <span>Takashima Mail</span>
           {state && (
-            <button type="button" onClick={reset} aria-label="重置短信体验" title="重置">
+            <button type="button" onClick={reset} aria-label="reset Takashima Mail" title="reset">
               <RotateCcw size={14} aria-hidden="true" />
             </button>
           )}
         </div>
         <div className="mail-bubbles">
           {!state && <p className="mail-placeholder">waiting for subscription...</p>}
-          {state && delivered.length === 0 && <p className="mail-placeholder">signal searching...</p>}
+          {state && delivered.length === 0 && <p className="mail-placeholder">searching signal...</p>}
           {delivered.map((mail) => (
             <article key={mail.id} className={cn("mail-bubble", `mail-bubble-${mail.severity}`)}>
               <span>{mail.timestampLabel}</span>
@@ -92,4 +92,3 @@ export function MailSimulator({ compact = false }: { compact?: boolean }) {
     </div>
   );
 }
-

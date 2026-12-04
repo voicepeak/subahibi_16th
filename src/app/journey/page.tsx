@@ -2,20 +2,26 @@
 
 import { useEffect, useState } from "react";
 import { ChapterProgress } from "@/components/cinematic/ChapterProgress";
-import { ScrollScene } from "@/components/cinematic/ScrollScene";
-import { CGRail } from "@/components/cinematic/CGRail";
+import { CGChapterGallery } from "@/components/cinematic/CGChapterGallery";
 import { CGLightbox } from "@/components/cinematic/CGLightbox";
-import { journeyScenes } from "@/content/journey-scenes";
-import { cgAssets } from "@/content/cg";
-import type { CGAsset } from "@/content/cg";
+import { CGRail } from "@/components/cinematic/CGRail";
+import { JourneyFilmInterlude } from "@/components/cinematic/JourneyFilmInterlude";
+import { selectedCGAssets, type CGAsset } from "@/content/cg";
+import { journeyCGSections, journeyFilmClips } from "@/content/journey-gallery";
+
+const heroImages = [
+  selectedCGAssets.find((cg) => cg.id === "selected-ev0001"),
+  selectedCGAssets.find((cg) => cg.id === "selected-ev0008a"),
+  selectedCGAssets.find((cg) => cg.id === "selected-afterend-03"),
+].filter((cg): cg is CGAsset => Boolean(cg));
 
 export default function JourneyPage() {
-  const [activeId, setActiveId] = useState(journeyScenes[0]?.id);
+  const [activeId, setActiveId] = useState(journeyCGSections[0]?.id);
   const [lightboxCGs, setLightboxCGs] = useState<CGAsset[] | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
   useEffect(() => {
-    const sections = journeyScenes
+    const sections = journeyCGSections
       .map((scene) => document.getElementById(scene.id))
       .filter((section): section is HTMLElement => Boolean(section));
     const observer = new IntersectionObserver(
@@ -25,7 +31,7 @@ export default function JourneyPage() {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (visible?.target.id) setActiveId(visible.target.id);
       },
-      { threshold: [0.35, 0.55, 0.75] }
+      { threshold: [0.28, 0.46, 0.62] }
     );
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
@@ -36,26 +42,67 @@ export default function JourneyPage() {
     setLightboxIndex(index);
   };
 
-  return (
-    <main className="journey-page">
-      <ChapterProgress scenes={journeyScenes} activeId={activeId} />
+  const openRailLightbox = (cg: CGAsset) => {
+    const index = selectedCGAssets.findIndex((item) => item.id === cg.id);
+    openCGLightbox(selectedCGAssets, index >= 0 ? index : 0);
+  };
 
-      <section className="journey-opener">
+  return (
+    <main className="journey-page journey-gallery-page">
+      <ChapterProgress scenes={journeyCGSections} activeId={activeId} />
+
+      <section className="journey-opener journey-opener-gallery">
         <div className="journey-opener-bg" />
-        <p className="landing-kicker">Scroll narrative</p>
-        <h1>The Sky Archive</h1>
-        <p>从天空、人物、高岛短信与 7 月 20 日，回到纪念与留言。</p>
+        <div className="journey-opener-copy">
+          <p className="landing-kicker">Journey</p>
+          <h1>素晴らしき日々</h1>
+          <p>The End Sky / Down the Rabbit-Hole / Looking-glass / Jabberwocky / Wonderful Everyday</p>
+        </div>
+        <div className="journey-hero-collage" aria-label="精选 CG">
+          {heroImages.map((cg, index) => (
+            <button
+              key={cg.id}
+              type="button"
+              className={`journey-hero-card journey-hero-card-${index + 1}`}
+              onClick={() => openCGLightbox(heroImages, index)}
+              aria-label={`查看 ${cg.title}`}
+            >
+              <img src={cg.src} alt={cg.title} />
+              <span>{cg.title}</span>
+            </button>
+          ))}
+        </div>
       </section>
 
-      {journeyScenes.map((scene, index) => (
-        <ScrollScene key={scene.id} scene={scene} index={index} />
-      ))}
+      <JourneyFilmInterlude clip={journeyFilmClips.opening} />
 
-      <section className="journey-media-section" aria-label="CG 胶片">
-        <CGRail images={cgAssets.slice(0, 12)} onSelect={(cg) => {
-          const idx = cgAssets.indexOf(cg);
-          openCGLightbox(cgAssets, idx >= 0 ? idx : 0);
-        }} />
+      <CGChapterGallery section={journeyCGSections[0]} onSelect={openCGLightbox} />
+      <CGChapterGallery section={journeyCGSections[1]} onSelect={openCGLightbox} />
+      <CGChapterGallery section={journeyCGSections[2]} onSelect={openCGLightbox} />
+
+      <JourneyFilmInterlude clip={journeyFilmClips.signal} />
+
+      <CGChapterGallery section={journeyCGSections[3]} onSelect={openCGLightbox} />
+      <CGChapterGallery section={journeyCGSections[4]} onSelect={openCGLightbox} />
+
+      <section className="journey-ending-theater" aria-label="Ending theater">
+        <div className="journey-ending-copy">
+          <p className="landing-kicker">Ending Theater</p>
+          <h2>film after image</h2>
+          <span>片尾素材作为终幕入口保留，点击后再播放，不拖慢首屏。</span>
+        </div>
+        <div className="journey-ending-films">
+          <JourneyFilmInterlude clip={journeyFilmClips.ending} />
+          <JourneyFilmInterlude clip={journeyFilmClips.after} />
+        </div>
+      </section>
+
+      <section className="journey-media-section" aria-label="All selected CG film">
+        <div className="journey-rail-copy">
+          <p className="landing-kicker">Selected CG</p>
+          <span>全部精选仍保留为胶片速览，但不再是唯一展示方式。</span>
+        </div>
+        <CGRail images={selectedCGAssets} onSelect={openRailLightbox} />
       </section>
 
       {lightboxCGs && (

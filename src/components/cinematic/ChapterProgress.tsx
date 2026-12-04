@@ -1,9 +1,12 @@
 "use client";
 
 import { cn } from "@/lib/cn";
-import type { JourneyScene } from "@/content/journey-scenes";
 
-export function ChapterProgress({ scenes, activeId }: { scenes: JourneyScene[]; activeId?: string }) {
+type ProgressItem = {
+  id: string;
+};
+
+export function ChapterProgress({ scenes, activeId }: { scenes: ProgressItem[]; activeId?: string }) {
   return (
     <aside className="chapter-progress" aria-label="章节进度">
       {scenes.map((scene, index) => (

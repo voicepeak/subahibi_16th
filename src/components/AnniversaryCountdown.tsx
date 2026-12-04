@@ -18,19 +18,19 @@ function splitTime(ms: number): CountdownUnit[] {
   const seconds = totalSeconds % 60;
 
   return [
-    { key: "days", label: "days", value: days },
-    { key: "hours", label: "hours", value: hours },
-    { key: "minutes", label: "min", value: minutes },
-    { key: "seconds", label: "sec", value: seconds },
+    { key: "days", label: "天", value: days },
+    { key: "hours", label: "时", value: hours },
+    { key: "minutes", label: "分", value: minutes },
+    { key: "seconds", label: "秒", value: seconds },
   ];
 }
 
 function getPendingUnits(): CountdownUnit[] {
   return [
-    { key: "days", label: "days", value: null },
-    { key: "hours", label: "hours", value: null },
-    { key: "minutes", label: "min", value: null },
-    { key: "seconds", label: "sec", value: null },
+    { key: "days", label: "天", value: null },
+    { key: "hours", label: "时", value: null },
+    { key: "minutes", label: "分", value: null },
+    { key: "seconds", label: "秒", value: null },
   ];
 }
 
@@ -54,8 +54,8 @@ export function AnniversaryCountdown({ targetIso = DEFAULT_TARGET }: { targetIso
   const units = remaining === null ? getPendingUnits() : splitTime(remaining);
 
   return (
-    <section className="anniversary-countdown" aria-label="Countdown to July 20">
-      <p className="anniversary-countdown-kicker">Countdown to 7.20</p>
+    <section className="anniversary-countdown" aria-label="7月20日倒计时">
+      <p className="anniversary-countdown-kicker">距离 7月20日</p>
       <div className="anniversary-countdown-type">
         {units.map((unit, index) => (
           <span className={`countdown-slab countdown-slab-${unit.key}`} key={unit.key}>
@@ -65,7 +65,7 @@ export function AnniversaryCountdown({ targetIso = DEFAULT_TARGET }: { targetIso
           </span>
         ))}
       </div>
-      <p className="anniversary-countdown-note">2026.07.20 / Wonderful Everyday</p>
+      <p className="anniversary-countdown-note">2026.07.20 / 纪念日</p>
     </section>
   );
 }

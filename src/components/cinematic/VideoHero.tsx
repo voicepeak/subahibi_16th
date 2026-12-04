@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/cn";
 import type { VideoAsset } from "@/content/videos";
@@ -14,8 +14,20 @@ type VideoHeroProps = {
 export function VideoHero({ video, fallbackImage, overlay }: VideoHeroProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const reducedMotion = useReducedMotion();
+  const [canLoadVideo, setCanLoadVideo] = useState(false);
 
-  const showVideo = video && !reducedMotion;
+  useEffect(() => {
+    setCanLoadVideo(false);
+    if (!video || reducedMotion) return;
+
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (connection?.saveData) return;
+
+    const timer = window.setTimeout(() => setCanLoadVideo(true), 1200);
+    return () => window.clearTimeout(timer);
+  }, [video, reducedMotion]);
+
+  const showVideo = video && !reducedMotion && canLoadVideo;
   const posterImage = video?.poster || fallbackImage;
 
   return (
@@ -35,7 +47,15 @@ export function VideoHero({ video, fallbackImage, overlay }: VideoHeroProps) {
         />
       ) : (
         posterImage && (
-          <img src={posterImage} alt="" className="video-hero-media" aria-hidden="true" fetchPriority="high" />
+          <img
+            src={posterImage}
+            alt=""
+            className="video-hero-media"
+            aria-hidden="true"
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+          />
         )
       )}
       {overlay && <div className="video-hero-overlay">{overlay}</div>}

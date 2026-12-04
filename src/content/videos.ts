@@ -15,8 +15,8 @@ export const videoAssets: VideoAsset[] = [
   {
     id: "op-movie",
     title: "Opening Movie",
-    src: "/assets/op.mp4",
-    poster: "/assets/bg/bg1015a.png",
+    src: "/assets/op-hero.mp4",
+    poster: "/assets/bg/bg1015a-poster.webp",
     section: "home",
     tone: "bright",
     autoplay: true,

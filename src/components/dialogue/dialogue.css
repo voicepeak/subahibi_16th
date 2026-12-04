@@ -96,12 +96,12 @@
 
 .dialogue-chara-fig img {
   position: absolute;
-  inset: 5px 6px 6px;
+  inset: 5px 6px 0;
   width: calc(100% - 12px);
-  height: calc(100% - 11px);
+  height: calc(100% - 5px);
   object-fit: contain;
   object-position: center bottom;
-  transform: none;
+  transform: translateX(var(--picker-offset-x, 0%)) scale(var(--picker-scale, 1));
   transform-origin: bottom center;
   image-rendering: auto;
   filter: none;
@@ -120,6 +120,7 @@
 .dialogue-chara-card[data-chara="zk"],
 .dialogue-variant-thumb[data-chara="zk"] {
   --picker-offset-x: -3%;
+  --picker-scale: 1.14;
 }
 
 .dialogue-chara-card[data-chara="kagami"],
@@ -219,7 +220,7 @@
   max-width: 100%;
   object-fit: contain;
   object-position: center bottom;
-  transform: translateX(var(--picker-offset-x, 0%));
+  transform: translateX(var(--picker-offset-x, 0%)) scale(var(--picker-scale, 1));
   transform-origin: bottom center;
   image-rendering: auto;
   filter: none;
@@ -442,13 +443,13 @@
 
 .dialogue-preview-frame[data-chara="kagami"] {
   --chara-left: 51%;
-  --chara-height: 84%;
+  --chara-height: 94%;
   --chara-max-width: 56%;
 }
 
 .dialogue-preview-frame[data-chara="tsukasa"] {
   --chara-left: 53%;
-  --chara-height: 84%;
+  --chara-height: 94%;
   --chara-max-width: 62%;
 }
 

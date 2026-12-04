@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { CGLoopBackdrop } from "@/components/cinematic/CGLoopBackdrop";
 import { GlitchLayer } from "@/components/cinematic/GlitchLayer";
@@ -14,6 +14,35 @@ import type { JourneyScene } from "@/content/journey-scenes";
 export function ScrollScene({ scene, index }: { scene: JourneyScene; index: number }) {
   const ref = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
+  const [mediaReady, setMediaReady] = useState(index === 0);
+
+  useEffect(() => {
+    if (index === 0) {
+      setMediaReady(true);
+      return;
+    }
+
+    setMediaReady(false);
+    const node = ref.current;
+    if (!node) return;
+
+    if (!("IntersectionObserver" in window)) {
+      setMediaReady(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        setMediaReady(true);
+        observer.disconnect();
+      },
+      { rootMargin: "320px 0px" }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [index, scene.visual.image]);
 
   useGSAP(
     () => {
@@ -111,7 +140,7 @@ export function ScrollScene({ scene, index }: { scene: JourneyScene; index: numb
       </div>
       <aside className="scroll-scene-artifact" aria-label={scene.visual.caption}>
         <div className="scroll-scene-artifact-image">
-          <img src={scene.visual.image} alt="" loading="lazy" />
+          {mediaReady && <img src={scene.visual.image} alt="" loading={index === 0 ? "eager" : "lazy"} />}
         </div>
         <p>{scene.visual.caption}</p>
       </aside>

@@ -12,28 +12,28 @@ export default function LandingPage() {
     <main className="landing-page">
       <VideoHero
         video={video}
-        fallbackImage="/assets/bg/bg1015a.png"
+        fallbackImage="/assets/bg/bg1015a-poster.webp"
         overlay={
           <MediaOverlay
-            headline="SubaHibi 16th Anniversary"
-            subtitle="The Sky Archive / 终末天空档案馆"
+            headline="素晴らしき日々"
+            subtitle="16th Anniversary Archive"
             tone="bright"
             className="landing-media-overlay"
             cta={
               <>
                 <AnniversaryCountdown />
                 <div className="media-driven-cta-row">
-                  <Link href="/journey" className="sky-button">
-                    <span>Enter</span>
+                  <Link href="/journey" className="sky-button" prefetch={false}>
+                    <span>Journey</span>
                     <ArrowRight size={17} aria-hidden="true" />
                   </Link>
-                  <Link href="/archive/takashima" className="sky-button sky-button-ghost">
+                  <Link href="/archive/takashima" className="sky-button sky-button-ghost" prefetch={false}>
                     <Archive size={16} aria-hidden="true" />
-                    <span>Skip to Takashima</span>
+                    <span>Takashima Mail</span>
                   </Link>
                 </div>
-                <p className="landing-warning-media">包含《素晴日》关键剧情意象与剧透内容。</p>
-                <p className="landing-after-media">sky / mail / character parade / 7.20 / wonderful everyday</p>
+                <p className="landing-warning-media">spoiler archive / 7.20</p>
+                <p className="landing-after-media">sky / mail / character parade / wonderful everyday</p>
               </>
             }
           />
