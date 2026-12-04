@@ -1,8 +1,10 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { useRef, useState } from "react";
 import { toPng } from "html-to-image";
 import { Download } from "lucide-react";
+import type { DialogueCharacter } from "@/content/dialogue";
 
 const vnActions = [
   { mark: "↧", label: "SAVE" },
@@ -31,12 +33,18 @@ interface PreviewCanvasProps {
   charaSrc: string;
   charaName: string;
   text: string;
+  frame?: DialogueCharacter["frame"];
 }
 
-export function PreviewCanvas({ charaId, bgSrc, charaSrc, charaName, text }: PreviewCanvasProps) {
+export function PreviewCanvas({ charaId, bgSrc, charaSrc, charaName, text, frame }: PreviewCanvasProps) {
   const previewRef = useRef<HTMLDivElement>(null);
   const [exporting, setExporting] = useState(false);
   const displayText = formatDialogueText(text);
+  const charaStyle = {
+    "--dialogue-preview-height": frame?.previewHeight,
+    "--dialogue-preview-left": frame?.previewLeft,
+    "--dialogue-preview-bottom": frame?.previewBottom,
+  } as CSSProperties;
 
   const handleDownload = async () => {
     if (!previewRef.current || exporting) return;
@@ -63,7 +71,7 @@ export function PreviewCanvas({ charaId, bgSrc, charaSrc, charaName, text }: Pre
     <div className="dialogue-preview-col">
       <div className="dialogue-preview-frame" data-chara={charaId} ref={previewRef}>
         <img src={bgSrc} alt="" className="dialogue-preview-bg" />
-        <img src={charaSrc} alt={charaName} className="dialogue-preview-chara" />
+        <img src={charaSrc} alt={charaName} className="dialogue-preview-chara" style={charaStyle} />
         <div className="dialogue-preview-text-panel" aria-hidden="true" />
         <div className="dialogue-preview-name">{charaName || "——"}</div>
         <div className="dialogue-preview-text">{displayText}</div>

@@ -22,7 +22,7 @@ export function SiteNav() {
   return (
     <>
       <header className="sky-nav" data-nav>
-        <Link href="/" className="sky-nav-brand" aria-label="回到首页">
+        <Link href="/" className="sky-nav-brand" aria-label="回到首页" prefetch={false}>
           <span>素晴日 16th</span>
           <small>The Sky Archive</small>
         </Link>
@@ -31,7 +31,12 @@ export function SiteNav() {
             const Icon = item.icon;
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
-              <Link key={item.href} href={item.href} className={cn("sky-nav-link", active && "sky-nav-link-active")}>
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn("sky-nav-link", active && "sky-nav-link-active")}
+                prefetch={false}
+              >
                 <Icon size={15} aria-hidden="true" />
                 <span>{item.label}</span>
               </Link>
@@ -63,6 +68,7 @@ export function SiteNav() {
                   href={item.href}
                   className={cn("sky-mobile-link", active && "sky-mobile-link-active")}
                   onClick={() => setOpen(false)}
+                  prefetch={false}
                 >
                   <Icon size={17} aria-hidden="true" />
                   <span>{item.label}</span>

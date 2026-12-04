@@ -42,7 +42,7 @@ export function VideoHero({ video, fallbackImage, overlay }: VideoHeroProps) {
           loop={video.loop ?? true}
           muted={video.muted ?? true}
           playsInline
-          preload="none"
+          preload="metadata"
           aria-hidden="true"
         />
       ) : (

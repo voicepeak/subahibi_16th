@@ -68,6 +68,7 @@ export default function DialoguePage() {
           charaSrc={charaSrc}
           charaName={displayName}
           text={text}
+          frame={character.frame}
         />
       </section>
 

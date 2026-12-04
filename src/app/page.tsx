@@ -15,6 +15,9 @@ export default function LandingPage() {
         fallbackImage="/assets/bg/bg1015a-poster.webp"
         overlay={
           <MediaOverlay
+            chapter="2010"
+            date="2026"
+            status="Wonderful Everyday"
             headline="素晴らしき日々"
             subtitle="16th Anniversary Archive"
             tone="bright"

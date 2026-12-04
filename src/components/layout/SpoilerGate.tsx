@@ -30,7 +30,7 @@ export function SpoilerGate() {
   return (
     <div className="spoiler-gate" role="dialog" aria-modal="true" aria-label="Spoiler gate">
       <div className="spoiler-gate-card">
-        <ShieldAlert size={24} aria-hidden="true" />
+        <ShieldAlert size={28} aria-hidden="true" />
         <p className="spoiler-gate-kicker">Spoiler Archive</p>
         <h2>素晴らしき日々</h2>
         <p>この先は核心部分に触れます。</p>

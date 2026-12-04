@@ -101,7 +101,7 @@
   height: calc(100% - 5px);
   object-fit: contain;
   object-position: center bottom;
-  transform: translateX(var(--picker-offset-x, 0%)) scale(var(--picker-scale, 1));
+  transform: translateX(var(--picker-offset-x, 0%)) scale(var(--picker-scale, var(--dialogue-card-scale, 1)));
   transform-origin: bottom center;
   image-rendering: auto;
   filter: none;
@@ -410,10 +410,10 @@
 
 .dialogue-preview-chara {
   position: absolute;
-  bottom: 0;
-  left: var(--chara-left, 56%);
+  bottom: var(--chara-bottom, var(--dialogue-preview-bottom, 0%));
+  left: var(--chara-left, var(--dialogue-preview-left, 56%));
   transform: translateX(-50%);
-  height: var(--chara-height, 84%);
+  height: var(--chara-height, var(--dialogue-preview-height, 84%));
   width: auto;
   max-width: var(--chara-max-width, 68%);
   z-index: 1;
@@ -421,6 +421,14 @@
   object-position: bottom center;
   filter: drop-shadow(0 16px 22px rgba(16, 18, 23, 0.18));
   transition: height 240ms ease, filter 240ms ease;
+}
+
+.dialogue-preview-frame[data-chara] {
+  --chara-bottom: 0%;
+}
+
+.dialogue-preview-frame[data-chara="ms"] {
+  --chara-bottom: var(--dialogue-preview-bottom, 0%);
 }
 
 .dialogue-preview-frame[data-chara="yk"] {

@@ -22,7 +22,7 @@ export default function ArchiveTakashimaPage() {
           <p className="landing-kicker">22:44 / LOST SIGNAL</p>
           <h1>高島ざくろ</h1>
           <p>Takashima Mail / local archive / no delivery.</p>
-          <p className="takashima-note">subscription state is stored in this browser.</p>
+          <p className="takashima-note">subject: 高島さんは間違ってます...</p>
           <div className="takashima-signal-grid" aria-label="archive state">
             <span><b>04</b> MAILS</span>
             <span><b>22:44</b> ANCHOR</span>

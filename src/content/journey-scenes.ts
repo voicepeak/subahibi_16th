@@ -29,7 +29,7 @@ export const journeyScenes: JourneyScene[] = [
     subtitle: "The End Sky",
     mood: "bright",
     eyebrow: "7.12 / roof",
-    lines: [],
+    lines: ["世界の限界は……私の限界。", "私たちの頭脳は空よりも広い。"],
     visual: {
       image: "/assets/bg/bg1015a-poster.webp",
       backdrop: "/assets/bg/bg1015a-poster.webp",
@@ -46,7 +46,7 @@ export const journeyScenes: JourneyScene[] = [
     subtitle: "It's my own Invention",
     mood: "strange",
     eyebrow: "characters",
-    lines: [],
+    lines: ["世界は「私」で出来ている。", "だから、私はあなたを理解できる。"],
     visual: {
       image: "/assets/cg/main/ev0008b.png",
       backdrop: "/assets/phone-cg.png",
@@ -63,7 +63,7 @@ export const journeyScenes: JourneyScene[] = [
     subtitle: "Takashima Mail",
     mood: "strange",
     eyebrow: "22:44 / signal lost",
-    lines: [],
+    lines: ["私は人間ではない。", "そして世界は終わる。"],
     visual: {
       image: "/assets/phone-cg2.png",
       backdrop: "/assets/phone-cg.png",
@@ -82,7 +82,7 @@ export const journeyScenes: JourneyScene[] = [
     subtitle: "7月20日",
     mood: "terminal",
     eyebrow: "7.20",
-    lines: [],
+    lines: ["世界は終わる。", "必然的に終わる。"],
     visual: {
       image: "/assets/denpa/sp0001h.png",
       backdrop: "/assets/denpa/sp0008g.png",
@@ -99,7 +99,7 @@ export const journeyScenes: JourneyScene[] = [
     subtitle: "素晴らしき日々",
     mood: "after",
     eyebrow: "after",
-    lines: [],
+    lines: ["幸福な日々。", "それは、素晴らしき日々。"],
     visual: {
       image: "/assets/cg/main/ev8018.png",
       backdrop: "/assets/bg/bg1015d.png",

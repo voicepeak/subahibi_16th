@@ -59,7 +59,7 @@ export function MailSimulator({ compact = false }: { compact?: boolean }) {
               id="mail-name"
               value={name}
               onChange={(event) => setName(event.target.value)}
-              placeholder="your name / email"
+              placeholder="name / email"
               maxLength={80}
             />
             <button type="submit">subscribe</button>
@@ -72,7 +72,7 @@ export function MailSimulator({ compact = false }: { compact?: boolean }) {
         <div className="mail-phone-head">
           <span>Takashima Mail</span>
           {state && (
-            <button type="button" onClick={reset} aria-label="reset Takashima Mail" title="reset">
+            <button type="button" onClick={reset} aria-label="Reset mail sequence" title="Reset">
               <RotateCcw size={14} aria-hidden="true" />
             </button>
           )}

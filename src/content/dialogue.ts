@@ -4,6 +4,12 @@ export type DialogueCharacter = {
   dialogueName: string;
   sprite: string;
   role: string;
+  frame?: {
+    cardScale?: number;
+    previewHeight?: string;
+    previewLeft?: string;
+    previewBottom?: string;
+  };
   variants: DialogueCharacterVariant[];
 };
 
@@ -16,6 +22,7 @@ export type DialogueCharacterVariant = {
 export const dialogueCharacters: DialogueCharacter[] = [
   {
     id: "yk",
+    frame: { cardScale: 0.92, previewHeight: "92%", previewLeft: "58%", previewBottom: "-9%" },
     name: "水上由岐",
     dialogueName: "由岐",
     sprite: "/assets/chara/yk.png",
@@ -28,6 +35,7 @@ export const dialogueCharacters: DialogueCharacter[] = [
   },
   {
     id: "takuji",
+    frame: { cardScale: 1.08, previewHeight: "94%", previewLeft: "55%", previewBottom: "-10%" },
     name: "间宫卓司",
     dialogueName: "卓司",
     sprite: "/assets/chara/takuji.png",
@@ -40,6 +48,7 @@ export const dialogueCharacters: DialogueCharacter[] = [
   },
   {
     id: "zk",
+    frame: { cardScale: 0.86, previewHeight: "88%", previewLeft: "58%", previewBottom: "-8%" },
     name: "高岛柘榴",
     dialogueName: "柘榴",
     sprite: "/assets/chara/zk.png",
@@ -52,6 +61,7 @@ export const dialogueCharacters: DialogueCharacter[] = [
   },
   {
     id: "kagami",
+    frame: { cardScale: 0.9, previewHeight: "88%", previewLeft: "55%", previewBottom: "-7%" },
     name: "若槻镜",
     dialogueName: "镜",
     sprite: "/assets/chara/kg.png",
@@ -64,6 +74,7 @@ export const dialogueCharacters: DialogueCharacter[] = [
   },
   {
     id: "tsukasa",
+    frame: { cardScale: 0.96, previewHeight: "90%", previewLeft: "55%", previewBottom: "-8%" },
     name: "若槻司",
     dialogueName: "司",
     sprite: "/assets/chara/tk.png",
@@ -76,6 +87,7 @@ export const dialogueCharacters: DialogueCharacter[] = [
   },
   {
     id: "hs",
+    frame: { cardScale: 1.04, previewHeight: "92%", previewLeft: "55%", previewBottom: "-8%" },
     name: "间宫羽咲",
     dialogueName: "羽咲",
     sprite: "/assets/chara/hs.png",
@@ -88,6 +100,7 @@ export const dialogueCharacters: DialogueCharacter[] = [
   },
   {
     id: "ay",
+    frame: { cardScale: 0.95, previewHeight: "90%", previewLeft: "56%", previewBottom: "-8%" },
     name: "音无彩名",
     dialogueName: "彩名",
     sprite: "/assets/chara/ay.png",
@@ -100,6 +113,7 @@ export const dialogueCharacters: DialogueCharacter[] = [
   },
   {
     id: "tm",
+    frame: { cardScale: 1.08, previewHeight: "94%", previewLeft: "55%", previewBottom: "-10%" },
     name: "间宫皆守",
     dialogueName: "皆守",
     sprite: "/assets/chara/tm.png",
@@ -121,6 +135,15 @@ export const dialogueCharacters: DialogueCharacter[] = [
       { id: "smile", label: "笑颜", sprite: "/assets/chara/variants/km-smile.png" },
       { id: "alt", label: "差分", sprite: "/assets/chara/variants/km-alt.png" },
     ],
+  },
+  {
+    id: "ms",
+    name: "木村",
+    dialogueName: "木村",
+    sprite: "/assets/chara-ms.png",
+    role: "游离之人",
+    frame: { cardScale: 1.02, previewHeight: "90%", previewLeft: "55%", previewBottom: "-8%" },
+    variants: [],
   },
 ];
 
